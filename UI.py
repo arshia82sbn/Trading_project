@@ -1,8 +1,10 @@
+import os
 import tkinter as tk
 from tkinter import messagebox
+
 import customtkinter as ctk
-import os
 from PIL import Image, ImageTk
+
 from legacypkg.api.facade import TradingBotFacade
 from legacypkg.models.data_models import AnalysisParams
 
@@ -152,11 +154,21 @@ class TradingApp(ctk.CTk):
         ctk.CTkLabel(self, text="Win Rate:", font=("arial", 15, "bold"), fg_color="#404040").place(x=20, y=480)
         ctk.CTkLabel(self, text="Max Drawdown:", font=("arial", 15, "bold"), fg_color="#404040").place(x=20, y=520)
 
-        ctk.CTkLabel(self, textvariable=self.result_respone1, font=("arial", 15), fg_color="#404040").place(x=200, y=360)
-        ctk.CTkLabel(self, textvariable=self.result_respone2, font=("arial", 15), fg_color="#404040").place(x=200, y=400)
-        ctk.CTkLabel(self, textvariable=self.result_respone3, font=("arial", 15), fg_color="#404040").place(x=200, y=440)
-        ctk.CTkLabel(self, textvariable=self.result_respone4, font=("arial", 15), fg_color="#404040").place(x=200, y=480)
-        ctk.CTkLabel(self, textvariable=self.result_respone5, font=("arial", 15), fg_color="#404040").place(x=200, y=520)
+        ctk.CTkLabel(self, textvariable=self.result_respone1, font=("arial", 15), fg_color="#404040").place(
+            x=200, y=360
+        )
+        ctk.CTkLabel(self, textvariable=self.result_respone2, font=("arial", 15), fg_color="#404040").place(
+            x=200, y=400
+        )
+        ctk.CTkLabel(self, textvariable=self.result_respone3, font=("arial", 15), fg_color="#404040").place(
+            x=200, y=440
+        )
+        ctk.CTkLabel(self, textvariable=self.result_respone4, font=("arial", 15), fg_color="#404040").place(
+            x=200, y=480
+        )
+        ctk.CTkLabel(self, textvariable=self.result_respone5, font=("arial", 15), fg_color="#404040").place(
+            x=200, y=520
+        )
 
         # Run button
         ctk.CTkButton(self, text="Run Analysis", command=self.run_analysis).place(x=780, y=600)

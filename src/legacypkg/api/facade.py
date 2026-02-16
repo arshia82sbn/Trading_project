@@ -34,18 +34,12 @@ class TradingBotFacade:
 
         if params.macd:
             df = calculate_macd(
-                df,
-                params.macd["short_period"],
-                params.macd["long_period"],
-                params.macd["signal_period"]
+                df, params.macd["short_period"], params.macd["long_period"], params.macd["signal_period"]
             )
 
         if params.stochastic:
             df = calculate_stochastic(
-                df,
-                params.stochastic["k_period"],
-                params.stochastic["d_period"],
-                params.stochastic["smoothing_factor"]
+                df, params.stochastic["k_period"], params.stochastic["d_period"], params.stochastic["smoothing_factor"]
             )
 
         # 3. Generate Signals

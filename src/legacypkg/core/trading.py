@@ -52,28 +52,32 @@ def manage_signals(df: pd.DataFrame, symbol: str = "EURUSD", stoploss: float = 5
     for i in range(len(buy_signals)):
         price = buy_signals.iloc[i]["Close"]
         tp, sl = calc_tp_sl(symbol, TradeType.BUY, price, stoploss, rr)
-        trades.append({
-            "time": buy_signals.iloc[i]["Time"],
-            "symbol": symbol,
-            "type": TradeType.BUY.value,
-            "price": price,
-            "sl": sl,
-            "tp": tp,
-            "comment": f"buy {i}"
-        })
+        trades.append(
+            {
+                "time": buy_signals.iloc[i]["Time"],
+                "symbol": symbol,
+                "type": TradeType.BUY.value,
+                "price": price,
+                "sl": sl,
+                "tp": tp,
+                "comment": f"buy {i}",
+            }
+        )
 
     for j in range(len(sell_signals)):
         price = sell_signals.iloc[j]["Close"]
         tp, sl = calc_tp_sl(symbol, TradeType.SELL, price, stoploss, rr)
-        trades.append({
-            "time": sell_signals.iloc[j]["Time"],
-            "symbol": symbol,
-            "type": TradeType.SELL.value,
-            "price": price,
-            "sl": sl,
-            "tp": tp,
-            "comment": f"sell {j}"
-        })
+        trades.append(
+            {
+                "time": sell_signals.iloc[j]["Time"],
+                "symbol": symbol,
+                "type": TradeType.SELL.value,
+                "price": price,
+                "sl": sl,
+                "tp": tp,
+                "comment": f"sell {j}",
+            }
+        )
 
     return pd.DataFrame(trades)
 
@@ -109,8 +113,8 @@ def check_trades(df_with_signals: pd.DataFrame, positions_df: pd.DataFrame) -> p
 
             # MA Cross Exit
             if "MA_Signal" in row and (
-                (trade_type == TradeType.BUY.value and row["MA_Signal"] == -1) or
-                (trade_type == TradeType.SELL.value and row["MA_Signal"] == 1)
+                (trade_type == TradeType.BUY.value and row["MA_Signal"] == -1)
+                or (trade_type == TradeType.SELL.value and row["MA_Signal"] == 1)
             ):
                 status = TradeStatus.CLOSED_MA_CROSS.value
                 close_price = price
@@ -182,18 +186,20 @@ def calculate_backtest_results(trades_df: pd.DataFrame, initial_balance: float, 
             profit_loss = round((trade["price"] - trade["close_price"]) * volume, 2)
 
         balance += profit_loss
-        results.append({
-            "time": trade["time"],
-            "close_time": trade["close_time"],
-            "price": trade["price"],
-            "close_price": trade["close_price"],
-            "type": trade["type"],
-            "status": trade["status"],
-            "tp": trade["tp"],
-            "sl": trade["sl"],
-            "profit_loss": profit_loss,
-            "volume": volume,
-            "balance_after_trade": balance
-        })
+        results.append(
+            {
+                "time": trade["time"],
+                "close_time": trade["close_time"],
+                "price": trade["price"],
+                "close_price": trade["close_price"],
+                "type": trade["type"],
+                "status": trade["status"],
+                "tp": trade["tp"],
+                "sl": trade["sl"],
+                "profit_loss": profit_loss,
+                "volume": volume,
+                "balance_after_trade": balance,
+            }
+        )
 
     return pd.DataFrame(results)

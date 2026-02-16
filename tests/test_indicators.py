@@ -1,6 +1,7 @@
 import pandas as pd
 import pytest
-from legacypkg.core.indicators import calculate_moving_averages, calculate_macd, calculate_stochastic
+
+from legacypkg.core.indicators import calculate_macd, calculate_moving_averages, calculate_stochastic
 
 
 @pytest.fixture

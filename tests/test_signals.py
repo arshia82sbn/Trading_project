@@ -1,6 +1,6 @@
 import pandas as pd
 import pytest
-from datetime import datetime
+
 from legacypkg.core.signals import generate_signals, pips_to_double
 from legacypkg.models.data_models import AnalysisParams
 
